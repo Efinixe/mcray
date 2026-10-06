@@ -5,7 +5,7 @@
    ========================================================= */
 const CONTACT = {
   whatsapp: "2347068170109",
-  email: "",
+  email: "rosifoh@gmail.com",
   instagram: "mcray228", // without @
   tiktok: "mcray22",     // without @
   facebook: "https://www.facebook.com/share/18KNpAo6T5/"
