@@ -28,6 +28,10 @@ const ready = () => document.body.classList.add("is-ready");
   if (reduce || seen) { c.classList.add("is-gone"); requestAnimationFrame(ready); return; }
 
   document.body.classList.add("is-locked");
+  const folds = innerWidth < 700 ? 8 : 14;
+  $$(".curtain__panel", c).forEach((p) => {
+    for (let i = 0; i < folds; i++) p.appendChild(Object.assign(document.createElement("span"), { className: "curtain__fold" }));
+  });
   const lines = $$(".curtain__line", c), timers = [];
   lines.forEach((l, i) => timers.push(setTimeout(() => l.classList.add("is-in"), 300 + i * 900)));
   const open = () => {
@@ -35,8 +39,8 @@ const ready = () => document.body.classList.add("is-ready");
     c.classList.add("is-open");
     document.body.classList.remove("is-locked");
     try { sessionStorage.setItem("mcray-curtain", "1"); } catch {}
-    setTimeout(ready, 350);
-    setTimeout(() => c.classList.add("is-gone"), 1600);
+    setTimeout(ready, 500);
+    setTimeout(() => c.classList.add("is-gone"), 2300);
   };
   timers.push(setTimeout(open, 300 + lines.length * 900 + 700));
   $("#curtainSkip").addEventListener("click", open);
