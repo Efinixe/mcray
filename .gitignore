@@ -1,0 +1,7 @@
+# earlier design versions, kept locally only
+drafts/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+.vercel
