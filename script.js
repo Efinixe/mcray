@@ -4,10 +4,11 @@
    whatsapp: international format, digits only, e.g. "2348012345678"
    ========================================================= */
 const CONTACT = {
-  whatsapp: "",
+  whatsapp: "2347068170109",
   email: "",
-  instagram: "", // without @
-  tiktok: ""     // without @
+  instagram: "mcray228", // without @
+  tiktok: "mcray22",     // without @
+  facebook: "https://www.facebook.com/share/18KNpAo6T5/"
 };
 
 /* Words on the split-flap board (max 13 letters) */
@@ -125,10 +126,11 @@ $$(".reveal").forEach((el) => io.observe(el));
 /* ---------- contacts ---------- */
 (() => {
   const map = {
-    phone: CONTACT.whatsapp && ["https://wa.me/" + CONTACT.whatsapp, "+" + CONTACT.whatsapp],
+    phone: CONTACT.whatsapp && ["https://wa.me/" + CONTACT.whatsapp, CONTACT.whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d{4})$/, "+$1 $2 $3 $4")],
     email: CONTACT.email && ["mailto:" + CONTACT.email, CONTACT.email],
-    instagram: CONTACT.instagram && ["https://instagram.com/" + CONTACT.instagram, "@" + CONTACT.instagram],
-    tiktok: CONTACT.tiktok && ["https://www.tiktok.com/@" + CONTACT.tiktok, "@" + CONTACT.tiktok]
+    instagram: CONTACT.instagram && ["https://www.instagram.com/" + CONTACT.instagram, "@" + CONTACT.instagram],
+    tiktok: CONTACT.tiktok && ["https://www.tiktok.com/@" + CONTACT.tiktok, "@" + CONTACT.tiktok],
+    facebook: CONTACT.facebook && [CONTACT.facebook, "MC Ray"]
   };
   $$("[data-contact]").forEach((a) => {
     const c = map[a.dataset.contact];
